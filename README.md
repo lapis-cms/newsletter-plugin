@@ -74,11 +74,14 @@ return new Form(
 
 Sync errors are caught and logged so visitor form submissions never fail.
 
-## 4. CLI & Editor panel
+## 4. CLI, Editor panel & MCP
 
 - `./lapis newsletter:status` — shows provider, list ID, and double opt-in state.
 - `./lapis newsletter:subscribe alice@example.com --name="Alice"` — subscribes a contact from the command line.
 - **More → Newsletter** in the Lapis editor shows configuration status, `.env` setup instructions when unconfigured, and copyable `<x-newsletter />` snippets.
+- **MCP tools** (requires `lapis/cms` `^1.3`, administrator `settings` ability):
+  - `newsletter_status` (read-only): returns sanitized configuration status (`configured`, `provider`, masked `list_id`, `double_opt_in`, `form_sync`) without ever exposing the API key.
+  - `newsletter_subscribe` (write, audited): subscribes an `email` (and optional `name`) to the configured provider.
 
 ## Translations
 
