@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.1.0 – 2026-12-22
 
 - Added MCP tools (`newsletter_status` and `newsletter_subscribe`) via `Lapis\Events\McpRegistering` (requires `lapis/cms` `^1.3`, gated by the `settings` administrator ability, never exposing API keys).
 
