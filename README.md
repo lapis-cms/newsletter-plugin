@@ -1,6 +1,8 @@
 # Lapis newsletter
 
-Newsletter signup component and Brevo / Mailchimp contact sync for [Lapis CMS](https://lapis-cms.dev). Includes an accessible `<x-newsletter />` component, honeypot and per-IP rate limiting, automatic syncing of opted-in Lapis form submissions, an editor status panel (`More → Newsletter`), and CLI helpers.
+Collect newsletter signups on your [Lapis CMS](https://lapis-cms.dev) site and sync them with Brevo or Mailchimp. Add `<x-newsletter />` or use an existing form with an opt-in field. Check the sync status under **More → Newsletter**.
+
+The plugin includes command-line tools. A hidden field helps detect bots, and a rate limit restricts repeated requests from the same IP address.
 
 ```bash
 composer require lapis/newsletter
@@ -46,7 +48,7 @@ Include an optional first-name input:
 <x-newsletter :show-name="true" />
 ```
 
-Submissions post to `POST /lapis-newsletter/subscribe`. Requests with `Accept: application/json` or `HX-Request` receive a JSON response (`{ "ok": true, "pending": true, "message": "..." }`); standard browser submissions redirect back to the page with flash feedback.
+Submissions post to `POST /lapis-newsletter/subscribe`. Requests with `Accept: application/json` or `HX-Request` receive a JSON response (`{ "ok": true, "pending": true, "message": "..." }`). For a standard browser submission, the visitor returns to the page and sees a status message.
 
 ## 3. Sync Lapis forms automatically
 
